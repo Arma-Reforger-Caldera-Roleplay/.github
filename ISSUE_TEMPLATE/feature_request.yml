@@ -1,5 +1,5 @@
 name: Feature request
-description: An idea or change for SummitLife.
+description: An idea or change for Caldera.
 labels: [enhancement]
 body:
   - type: textarea
