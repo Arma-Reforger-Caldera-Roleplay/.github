@@ -19,7 +19,8 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from repository_files import lfs_files, tracked_files  # noqa: E402
 
-WORKBENCH_WRITTEN = {".et", ".ent", ".conf", ".layout", ".meta", ".emat", ".gproj"}
+# .txo and .txa are the text files Workbench writes when it imports a model or an animation.
+WORKBENCH_WRITTEN = {".et", ".ent", ".conf", ".layout", ".meta", ".emat", ".gproj", ".txo", ".txa"}
 CRLF_ALLOWED = {".ps1", ".bat", ".cmd"}
 NO_TRIM = {".md"}
 
