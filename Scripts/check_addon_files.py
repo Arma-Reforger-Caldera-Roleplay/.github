@@ -5,7 +5,8 @@ Usage: python3 -I check_addon_files.py [repository folder]
   GitHub's own folders (.github, ISSUE_TEMPLATE, workflows) are allowed, and so is the
   <world>_Layers folder Workbench saves next to each <world>.ent world file, and the terrain
   data folders Workbench names itself: .Data and .EditorData beside a .terr terrain file,
-  and .Shore beside a .ent world file.
+  and .Shore beside a .ent world file. The lower-case scripts and worlds folders Workbench
+  uses are allowed directly inside an addon folder (the one holding addon.gproj).
 - File names have no spaces.
 - Every file .gitattributes sends to Git LFS is committed as an LFS pointer, never as the file itself.
 - No other file is larger than the limit below.
@@ -27,6 +28,8 @@ GITHUB_FOLDERS = {".github", "ISSUE_TEMPLATE", "workflows"}
 WORLD_LAYERS_SUFFIX = "_Layers"
 # Workbench names a terrain's data folders itself; each sits beside the file that owns it.
 TERRAIN_FOLDERS = {".Data": ".terr", ".EditorData": ".terr", ".Shore": ".ent"}
+# Workbench's own lower-case folders at the top of an addon.
+ADDON_FOLDERS = {"scripts", "worlds"}
 LFS_POINTER = b"version https://git-lfs.github.com/spec/v1\n"
 
 
@@ -52,6 +55,8 @@ def main():
         if folder == Path("."):
             continue
         if folder.name in GITHUB_FOLDERS or is_world_layers(root, folder) or is_terrain_data(root, folder):
+            continue
+        if folder.name in ADDON_FOLDERS and (root / folder.parent / "addon.gproj").is_file():
             continue
         if not FOLDER_NAME.match(folder.name):
             problems.append(f"{folder}/: folder name is not PascalCase letters and digits")
